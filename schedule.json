@@ -1,7 +1,7 @@
 {
  "source": "dtek-kem",
- "scheduleUpdate": "15.12.2026 21:37",
- "notesUpdate": "19:32 16.12.2026",
+ "scheduleUpdate": "16.12.2026 20:07",
+ "notesUpdate": "20:04 16.12.2026",
  "fact": {
   "1797372000": {
    "13.1": "nnnfyyyyyynnnnnfyyynnnnn",
@@ -11,6 +11,15 @@
    "4.1": "yynnnfyyyysnnnnnnfyyyynn",
    "7.1": "yyyyynnnnnyyysnnnnnnyyyy",
    "9.1": "yyyyyynnnnnnyyysnnnnnnyy"
+  },
+  "1797458400": {
+   "13.1": "yyyyyyynnnnnfyyynnnnnnyy",
+   "3.1": "nnyyyyyynnnnnnyyysnnnnny",
+   "35.1": "yyyyysnnnnfyyynnnnnnfyyy",
+   "37.1": "yyyyyyynnnnnfyyynnnnnnyy",
+   "4.1": "nnfyyyyynnnnnnfyyynnnnnn",
+   "7.1": "yynnnfyyyysnnnnnnfyyynnn",
+   "9.1": "yyyynnnfyyyysnnnnnnfyyyy"
   }
  },
  "week": {
