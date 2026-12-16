@@ -1,17 +1,8 @@
 {
  "source": "dtek-kem",
  "scheduleUpdate": "16.12.2026 20:07",
- "notesUpdate": "23:18 16.12.2026",
+ "notesUpdate": "00:03 17.12.2026",
  "fact": {
-  "1797372000": {
-   "13.1": "nnnfyyyyyynnnnnfyyynnnnn",
-   "3.1": "ysnnnyyyyynnnnnnnyyysnnn",
-   "35.1": "nfyyyyysnnnnnfyyynnnnnfy",
-   "37.1": "nnnfyyyyyynnnnnfyyynnnnn",
-   "4.1": "yynnnfyyyysnnnnnnfyyyynn",
-   "7.1": "yyyyynnnnnyyysnnnnnnyyyy",
-   "9.1": "yyyyyynnnnnnyyysnnnnnnyy"
-  },
   "1797458400": {
    "13.1": "yyyyyyynnnnnfyyynnnnnnyy",
    "3.1": "nnyyyyyynnnnnnyyysnnnnny",
@@ -137,12 +128,7 @@
    "groups": [
     "13.1"
    ],
-   "outage": {
-    "type": "2",
-    "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
-    "start": "19:02 16.12.2026",
-    "end": "00:00 17.12.2026"
-   }
+   "outage": null
   },
   {
    "name": "Адреса 5",
