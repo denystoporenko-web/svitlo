@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Трекер світла для клінік у Києві за індивідуальними графіками ДТЕК. Угорі компактний список адрес зі статусом і часом до зміни, натиск відкриває погодинний графік і повідомлення ДТЕК. Ніжна бірюзово-коралова гама з округлим шрифтом.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="logo.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#10272a);--ink:light-dark(#375c62,#e3eeee);--mute:light-dark(#878787,#9fb5b6);--teal:light-dark(#86a7ac,#a9c9cc);--deep:light-dark(#2a636c,#7fc0bd);--coral:#e27b6a;--blush:light-dark(#f8edeb,#2e2624);--mint:#80c2c0;--on:light-dark(#cfe8e6,#2f5e5f);--off:light-dark(#2a636c,#0b1b1d);--card:light-dark(#f6faf9,#163437);--line:light-dark(#e6eeed,#24474a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -19,10 +20,13 @@ button,input,select,textarea{font:inherit;font-size:16px}
 button{min-height:44px;border-radius:999px;border:0;background:var(--deep);color:#fff;padding:0 20px;font-weight:700;cursor:pointer}
 button.soft{background:var(--blush);color:var(--coral);border:1.5px solid color-mix(in srgb,var(--coral) 25%,transparent)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wm{position:fixed;inset:0;z-index:0;pointer-events:none;background-position:center;background-repeat:no-repeat;background-size:min(78vw,440px) auto;opacity:.14}
+header,main,#more,footer{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="wm" aria-hidden="true"></div>
 
 <style>
 header{padding:20px 0 4px;text-align:center}
@@ -44,7 +48,7 @@ header h1{color:var(--teal);font-size:clamp(32px,8vw,48px);font-weight:400;margi
 
 <style>
 #list{display:grid;gap:8px;padding:14px 0 8px}
-details.row{background:var(--card);border-radius:22px;overflow:hidden}
+details.row{background:color-mix(in srgb,var(--card) 72%,transparent);border-radius:22px;overflow:hidden}
 details.row[open]{box-shadow:0 0 0 1.5px var(--line)}
 summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;min-height:58px}
 summary::-webkit-details-marker{display:none}
@@ -88,7 +92,7 @@ summary::-webkit-details-marker{display:none}
 
 <style>
 #more{margin:20px auto 0;max-width:760px;padding:0 18px}
-#more>details{background:var(--blush);border-radius:22px}
+#more>details{background:color-mix(in srgb,var(--blush) 85%,transparent);border-radius:22px}
 #more>details>summary{grid-template-columns:minmax(0,1fr) auto;font-weight:700;color:var(--coral)}
 #more>details>summary::after{content:"+";font-size:22px;line-height:1}
 #more>details[open]>summary::after{content:"–"}
@@ -187,7 +191,7 @@ function schedule(q,date,wd,ds){
 }
 const halves=s=>s.split('').flatMap(c=>HALF[c]||HALF.y);
 const hm=min=>`${String(Math.floor(min/60)%24).padStart(2,'0')}:${String(min%60).padStart(2,'0')}`;
-const at=min=>(min>=1440?'завтра ':'')+hm(min);
+const at=min=>min===1440?'00:00':(min>1440?'завтра ':'')+hm(min);
 function dur(min){const h=Math.floor(min/60),m=min%60;return h?`${h} год${m?` ${m} хв`:''}`:`${m} хв`}
 function offRanges(sl){const out=[];let st=-1;sl.forEach((v,i)=>{const o=v!=='on';if(o&&st<0)st=i;if(!o&&st>=0){out.push([st,i]);st=-1}});if(st>=0)out.push([st,48]);return out.map(([a,b])=>`${hm(a*30)}–${b===48?'24:00':hm(b*30)}`)}
 function noticeMin(t,date){const m=String(t).match(/(\d{1,2}):(\d{2})\s+(\d{2})\.(\d{2})\.(\d{4})/);if(!m)return null;const days=Math.round((Date.parse(`${m[5]}-${m[4]}-${m[3]}`)-Date.parse(date))/864e5);return days*1440+(+m[1])*60+(+m[2])}
