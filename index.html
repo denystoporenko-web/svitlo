@@ -3,76 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Світло за адресами</title>
-<meta name="claude:search" content="Трекер відключень світла в Києві за чергами графіків. Людина додає свої адреси з номером черги й бачить, чи є зараз світло, коли його вимкнуть або увімкнуть, і погодинну смугу на сьогодні та завтра. Жовто-чорний інтерфейс у стилі табло, схожий на застосунки YASNO чи ДТЕК.">
+<title>Світло в клініках Лама</title>
+<meta name="claude:search" content="Трекер світла для клінік у Києві за індивідуальними графіками ДТЕК. Угорі компактний список адрес зі статусом і часом до зміни, натиск відкриває погодинний графік і повідомлення ДТЕК. Ніжна бірюзово-коралова гама з округлим шрифтом.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#f4f4f0);--mute:light-dark(#5b5b55,#a9a9a0);--on:#ffd60a;--off:light-dark(#1d1d1d,#3a3a3a);--line:light-dark(#e6e6e0,#2a2a2a);--card:light-dark(#f6f6f2,#1a1a1a);--acc:#0047ff}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10272a);--ink:light-dark(#375c62,#e3eeee);--mute:light-dark(#878787,#9fb5b6);--teal:light-dark(#86a7ac,#a9c9cc);--deep:light-dark(#2a636c,#7fc0bd);--coral:#e27b6a;--blush:light-dark(#f8edeb,#2e2624);--mint:#80c2c0;--on:light-dark(#cfe8e6,#2f5e5f);--off:light-dark(#2a636c,#0b1b1d);--card:light-dark(#f6faf9,#163437);--line:light-dark(#e6eeed,#24474a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;margin:0}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
-button,input,select{font:inherit;font-size:16px}
-button{min-height:44px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:0 16px;font-weight:800;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Comfortaa,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.1}
+a{color:var(--deep)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:999px;border:0;background:var(--deep);color:#fff;padding:0 20px;font-weight:700;cursor:pointer}
+button.soft{background:var(--blush);color:var(--coral);border:1.5px solid color-mix(in srgb,var(--coral) 25%,transparent)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{background:var(--on);color:#111;padding:28px 0 26px}
-header h1{font-size:clamp(32px,6vw,52px);font-weight:800}
-.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;font-weight:600}
-.badge{display:inline-flex;align-items:center;gap:6px;background:#111;color:var(--on);border-radius:99px;padding:3px 12px;font-size:14px}
-.badge.stale{background:#fff;color:#111}
-#attention{margin:12px 0 0;max-width:70ch;font-size:15px}
+header{padding:20px 0 4px;text-align:center}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--teal);font-weight:700;font-size:15px;letter-spacing:.02em}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--coral);display:inline-block}
+header h1{color:var(--teal);font-size:clamp(32px,8vw,48px);font-weight:400;margin-top:10px}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin-top:14px;font-size:14px;color:var(--mute)}
+.badge{background:var(--blush);color:var(--coral);border-radius:999px;padding:4px 14px;font-weight:700}
+.badge.live{background:color-mix(in srgb,var(--mint) 25%,transparent);color:var(--deep)}
+#summary{margin:18px auto 0;font-size:17px;color:var(--ink);max-width:36ch}
+#summary b{color:var(--deep)}
+#attention{margin:10px auto 0;max-width:60ch;font-size:13px;color:var(--mute)}
 #attention:empty{display:none}
 </style>
-<header>
-  <div class="wrap">
-    <h1>Світло за адресами</h1>
-    <div class="meta"><span class="badge" id="src">Завантаження графіків…</span><span id="upd"></span></div>
-    <p id="attention"></p>
-  </div>
+<header class="wrap">
+  <div class="brand"><i></i>Лама · клініки</div>
+  <h1>Світло за адресами</h1>
+  <div class="meta"><span class="badge" id="src">Завантаження…</span><span id="upd"></span></div>
+  <p id="summary"></p>
+  <p id="attention"></p>
 </header>
 
 <style>
-#list{display:grid;gap:18px;padding:24px 0 8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
-.card{background:var(--card);border-radius:18px;padding:20px;display:grid;gap:14px}
-.card.sample{outline:2px dashed var(--line)}
-.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.name{font-weight:800;font-size:18px}
-.addr{color:var(--mute);font-size:15px}
-.q{font-weight:800;background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 10px;font-size:14px;white-space:nowrap}
-.status{display:flex;align-items:center;gap:14px}
-.dot{width:46px;height:46px;border-radius:50%;flex:none;background:var(--off)}
-.dot.on{background:var(--on);box-shadow:0 0 0 8px color-mix(in srgb,var(--on) 30%,transparent)}
-.dot.maybe{background:repeating-linear-gradient(45deg,var(--on) 0 6px,var(--off) 6px 12px)}
-.big{font-size:clamp(26px,4.4vw,34px);font-weight:800}
-.next{font-weight:600}
-.next b{font-weight:800}
-.day h3{margin:0 0 6px;font-size:14px;font-weight:800;display:flex;gap:8px;flex-wrap:wrap}
-.day h3 span{font-weight:600;color:var(--mute)}
-.strip{position:relative;display:flex;height:34px;border-radius:8px;overflow:hidden;gap:1px;background:var(--line)}
+#list{display:grid;gap:8px;padding:14px 0 8px}
+details.row{background:var(--card);border-radius:22px;overflow:hidden}
+details.row[open]{box-shadow:0 0 0 1.5px var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;min-height:58px}
+summary::-webkit-details-marker{display:none}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--coral)}
+.dot.on{background:var(--mint);box-shadow:0 0 0 5px color-mix(in srgb,var(--mint) 25%,transparent)}
+.dot.maybe{background:repeating-linear-gradient(45deg,var(--mint) 0 3px,var(--coral) 3px 6px)}
+.dot.none{background:var(--line)}
+.nm{font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.sub{font-size:13px;color:var(--mute);margin-top:2px}
+.pill{border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;white-space:nowrap;background:color-mix(in srgb,var(--mint) 22%,transparent);color:var(--deep)}
+.pill.off{background:var(--coral);color:#fff}
+.pill.maybe{background:var(--blush);color:var(--coral)}
+.pill.none{background:var(--line);color:var(--mute)}
+.body{padding:2px 16px 18px;display:grid;gap:16px}
+.status{font-size:15px}
+.status b{color:var(--deep)}
+.notice{background:var(--blush);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--ink)}
+.notice strong{color:var(--coral);display:block;margin-bottom:4px}
+.day h3{font-size:14px;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px}
+.day h3 span{font-weight:400;color:var(--mute)}
+.strip{position:relative;display:flex;height:30px;border-radius:12px;overflow:hidden;gap:1px;background:var(--line)}
 .strip i{flex:1;background:var(--on)}
 .strip i.off{background:var(--off)}
-.strip i.maybe{background:repeating-linear-gradient(45deg,var(--on) 0 4px,var(--off) 4px 8px)}
-.now{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--acc);border-radius:2px}
-.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:3px}
-.offs{font-size:14px;color:var(--mute);margin:6px 0 0}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
-.acts button{min-height:40px;font-size:14px;border-width:1.5px;padding:0 12px}
-.empty{color:var(--mute)}
-.notice{background:color-mix(in srgb,#ff5a1f 14%,transparent);border-left:4px solid #ff5a1f;border-radius:8px;padding:10px 12px;font-size:15px}
-.acts label{color:var(--ink)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);padding:4px 0 8px}
-.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:var(--on)}
+.strip i.maybe{background:repeating-linear-gradient(45deg,var(--on) 0 4px,var(--coral) 4px 8px)}
+.now{position:absolute;top:0;bottom:0;width:3px;background:var(--coral)}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+.offs{font-size:13px;color:var(--mute);margin:6px 0 0}
+.empty{color:var(--mute);font-size:14px;margin:0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.acts button{min-height:40px;font-size:14px}
+.acts label{flex:1 1 200px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:13px;color:var(--mute);padding:8px 0}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;background:var(--on)}
 .legend .l-off::before{background:var(--off)}
-.legend .l-m::before{background:repeating-linear-gradient(45deg,var(--on) 0 3px,var(--off) 3px 6px)}
+.legend .l-m::before{background:repeating-linear-gradient(45deg,var(--on) 0 3px,var(--coral) 3px 6px)}
 </style>
 <main class="wrap">
   <div id="list"></div>
@@ -80,64 +90,59 @@ header h1{font-size:clamp(32px,6vw,52px);font-weight:800}
 </main>
 
 <style>
-#form{background:var(--ink);color:var(--bg);margin-top:24px;padding:30px 0}
-#form h2{font-size:clamp(24px,4vw,32px);font-weight:800;margin-bottom:6px}
-#form p{max-width:70ch;margin:0 0 16px}
-#form a{color:var(--on)}
-.fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:end}
-label{display:grid;gap:4px;font-weight:800;font-size:14px}
-input,select{min-height:46px;border-radius:10px;border:0;padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
-#form button{background:var(--on);color:#111;border-color:var(--on)}
-#form button.ghost{background:transparent;color:var(--bg);border-color:var(--bg)}
-#err{color:var(--on);font-weight:800;min-height:1.5em;margin:8px 0 0}
+#more{margin:20px auto 0;max-width:760px;padding:0 18px}
+#more>details{background:var(--blush);border-radius:22px}
+#more>details>summary{grid-template-columns:minmax(0,1fr) auto;font-weight:700;color:var(--coral)}
+#more>details>summary::after{content:"+";font-size:22px;line-height:1}
+#more>details[open]>summary::after{content:"–"}
+.inner{padding:0 16px 20px;display:grid;gap:14px}
+.inner p{margin:0;font-size:14px}
+.fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));align-items:end}
+label{display:grid;gap:4px;font-weight:700;font-size:13px}
+input,select,textarea{min-height:46px;border-radius:16px;border:1.5px solid var(--line);padding:0 14px;background:var(--bg);color:var(--ink);width:100%}
+textarea{padding:10px 14px;resize:vertical}
+.msg{color:var(--coral);font-weight:700;min-height:1.4em;font-size:14px}
+.inner h3{font-size:15px;color:var(--ink);margin-top:6px}
 </style>
-<section id="form">
-  <div class="wrap">
-    <h2 id="ftitle">Додати адресу</h2>
-    <p>Номер черги для адреси знайдіть на <a href="https://www.dtek-kem.com.ua/ua/shutdowns" target="_blank" rel="noopener">сайті ДТЕК Київські електромережі</a> або <a href="https://static.yasno.ua/kyiv/outages" target="_blank" rel="noopener">YASNO</a>, у застосунку «Київ Цифровий» чи в їхніх Telegram-ботах.</p>
-    <form id="f" class="fields" autocomplete="off">
-      <label>Назва<input id="fName" placeholder="Дім, Офіс, Мама" maxlength="40"></label>
-      <label>Адреса<input id="fAddr" placeholder="вул. Хрещатик, 1" maxlength="80"></label>
-      <label>Черга<select id="fQ"></select></label>
-      <div class="acts"><button type="submit" id="fSave">Додати</button><button type="button" class="ghost" id="fCancel" hidden>Скасувати</button></div>
-    </form>
-    <p id="err" role="status"></p>
-    <div id="backup">
-      <h3>Резервна копія адрес</h3>
-      <p>Скопіюйте список і збережіть його, наприклад, у нотатках або в «Збереженому» в Telegram. Щоб відновити адреси, вставте список у поле й натисніть «Відновити». Формат: один рядок на адресу, <code>Назва | Адреса | Черга</code>.</p>
-      <div class="acts"><button type="button" id="bCopy">Скопіювати список</button></div>
-      <label>Список адрес<textarea id="bText" rows="5" placeholder="Дім | вул. Хрещатик, 1 | 3.1"></textarea></label>
+<section id="more">
+  <details>
+    <summary>Додати адресу за номером черги</summary>
+    <div class="inner">
+      <p>Для адрес, які GitHub не перевіряє автоматично. Номер черги можна знайти на <a href="https://www.dtek-kem.com.ua/ua/shutdowns" target="_blank" rel="noopener">сайті ДТЕК</a> або <a href="https://static.yasno.ua/kyiv/outages" target="_blank" rel="noopener">YASNO</a>.</p>
+      <form id="f" class="fields" autocomplete="off">
+        <label>Назва<input id="fName" placeholder="Наприклад, Склад" maxlength="40"></label>
+        <label>Адреса<input id="fAddr" placeholder="вул. Хрещатик, 1" maxlength="80"></label>
+        <label>Черга<select id="fQ"></select></label>
+        <div class="acts"><button type="submit" id="fSave">Додати</button><button type="button" class="soft" id="fCancel" hidden>Скасувати</button></div>
+      </form>
+      <p id="err" class="msg" role="status"></p>
+      <h3 id="ftitle">Резервна копія цих адрес</h3>
+      <p>Один рядок на адресу: <b>Назва | Адреса | Черга</b>.</p>
+      <div class="acts"><button type="button" class="soft" id="bCopy">Скопіювати список</button></div>
+      <label>Список адрес<textarea id="bText" rows="4" placeholder="Склад | вул. Хрещатик, 1 | 3.1"></textarea></label>
       <div class="acts"><button type="button" id="bRestore">Відновити зі списку</button></div>
-      <p id="bMsg" role="status"></p>
+      <p id="bMsg" class="msg" role="status"></p>
     </div>
-  </div>
+  </details>
 </section>
-<style>
-#backup{margin-top:26px;padding-top:22px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);display:grid;gap:12px}
-#backup h3{margin:0;font-size:18px}
-#backup p{margin:0}
-#backup code{color:var(--on)}
-textarea{font:inherit;font-size:16px;border-radius:10px;border:0;padding:10px 12px;background:var(--bg);color:var(--ink);width:100%;resize:vertical}
-#bMsg{color:var(--on);font-weight:800;min-height:1.5em}
-</style>
 
 <style>
-footer{padding:26px 0 40px;color:var(--mute);font-size:14px}
-footer p{max-width:75ch;margin:0 0 8px}
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;font-weight:600;max-width:calc(100% - 24px)}
-#toast button{color:var(--on);border-color:var(--on);min-height:38px}
+footer{padding:24px 18px 40px;color:var(--mute);font-size:12px;text-align:center;max-width:620px;margin:0 auto}
+footer p{margin:0 0 8px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--deep);color:#fff;border-radius:999px;padding:6px 6px 6px 18px;display:flex;gap:12px;align-items:center;font-size:14px;max-width:calc(100% - 24px)}
+#toast button{background:#fff;color:var(--deep);min-height:36px}
 #toast[hidden]{display:none}
 </style>
-<footer class="wrap">
-  <p>Статус рахується за офіційними графіками погодинних відключень для Києва, а не за фактичною напругою: резервне живлення на нього не впливає. Під час екстрених відключень реальність може відрізнятися від графіка.</p>
-  <p>Дані: графіки ДТЕК / YASNO через відкрите дзеркало <a href="https://github.com/uapowerguardkit/outage-data-ua" target="_blank" rel="noopener">outage-data-ua</a>. Якщо на завтра графіка ще немає, показано ймовірний тижневий. Час — київський.</p>
+<footer>
+  <p>Статус рахується за офіційними графіками та повідомленнями ДТЕК, а не за напругою в мережі, тому резервне живлення на нього не впливає. Під час аварій реальність може відрізнятися від графіка.</p>
+  <p>Час київський. Дані адрес оновлюються приблизно кожні 15 хвилин.</p>
 </footer>
 <div id="toast" hidden><span id="tMsg"></span><button id="tUndo" type="button">Повернути</button></div>
 
 <script>
 {
 const LIVE='https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/kyiv.json';
-const KEY='svitlo.addresses.v1';
+const KEY='svitlo.addresses.v1',LKEY='svitlo.labels.v1',OKEY='svitlo.open.v1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CODE={yes:'y',no:'n',first:'f',second:'s',maybe:'m',mfirst:'F',msecond:'S'};
@@ -146,204 +151,157 @@ const WD={Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:7};
 const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'});
 const dayFmt=new Intl.DateTimeFormat('uk-UA',{timeZone:'Europe/Kyiv',weekday:'long',day:'numeric',month:'long'});
 const stampFmt=new Intl.DateTimeFormat('uk-UA',{timeZone:'Europe/Kyiv',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
-
 function kyiv(d){const p={};for(const x of fmt.formatToParts(d))p[x.type]=x.value;return{date:`${p.year}-${p.month}-${p.day}`,h:+p.hour,m:+p.minute,wd:WD[p.weekday]}}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-let data=null,source='',items=[],editing=null,removed=null,db=null,dbRef=null;
-const sample=[{id:'sample',name:'Дім',addr:'вул. Прикладна, 1',q:'3.1',sample:true}];
+let data=null,source='',srv=null,items=store.get(KEY,[]),labels=store.get(LKEY,{}),open=new Set(store.get(OKEY,[])),editing=null,undoFn=null;
 
-// Convert the full feed to the compact shape that data.json already has
+// A link with #n=<base64 JSON> sets the local names once, then the hash is cleared
+(function(){const m=location.hash.match(/^#n=(.+)$/);if(!m)return;try{const t=decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))));Object.assign(labels,JSON.parse(t));store.set(LKEY,labels)}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
+
+function byQ(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);return x[0]-y[0]||x[1]-y[1]}
 function compact(src){
   const day=h=>Array.from({length:24},(_,i)=>CODE[h[String(i+1)]]||'y').join('');
   const fact={},week={},names=new Set();
   for(const [ts,groups] of Object.entries(src.fact?.data||{})){fact[ts]={};for(const [g,h] of Object.entries(groups)){const k=g.replace('GPV','');fact[ts][k]=day(h);names.add(k)}}
   for(const [g,days] of Object.entries(src.preset?.data||{})){const k=g.replace('GPV','');week[k]={};for(const [d,h] of Object.entries(days))week[k][d]=day(h)}
   for(const g of Object.keys(src.preset?.sch_names||{}))names.add(g.replace('GPV',''));
-  return{lastUpdated:src.lastUpdated,attention:src.attention?.text||'',factUpdate:src.fact?.update,fact,week,names:[...names].sort(byQ)};
+  return{lastUpdated:src.lastUpdated,attention:src.attention?.text||'',fact,week,names:[...names].sort(byQ)};
 }
-function byQ(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);return x[0]-y[0]||x[1]-y[1]}
-
 async function load(){
-  try{const r=await fetch(LIVE,{cache:'no-store'});if(!r.ok)throw 0;data=compact(await r.json());source='live'}
-  catch(e){try{const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw 0;data=await r.json();source='file'}catch(e2){if(!data){$('src').textContent='Не вдалося завантажити графіки';$('src').className='badge stale'}return}}
-  fillQueues();render();
+  try{const r=await fetch(LIVE,{cache:'no-store'});if(!r.ok)throw 0;data=compact(await r.json());source='live';fillQueues();render()}catch(e){if(!data&&!srv)$('src').textContent='Немає зв’язку'}
 }
-
-function fillQueues(){
-  const sel=$('fQ'),cur=sel.value;
-  sel.innerHTML=data.names.map(n=>`<option value="${esc(n)}">Черга ${esc(n)}</option>`).join('');
-  if(cur)sel.value=cur;
+function srvUrls(){
+  const h=location.hostname,p=location.pathname.split('/').filter(Boolean),own='schedule.json?t='+Date.now();
+  return h.endsWith('.github.io')&&p[0]?[`https://raw.githubusercontent.com/${h.split('.')[0]}/${p[0]}/main/schedule.json?t=${Date.now()}`,own]:[own];
 }
+async function loadSrv(){
+  for(const u of srvUrls()){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const j=await r.json();if(j&&Array.isArray(j.addresses)){srv=j;render();return}}catch(e){}}
+}
+function fillQueues(){const sel=$('fQ'),cur=sel.value;sel.innerHTML=data.names.map(n=>`<option value="${esc(n)}">Черга ${esc(n)}</option>`).join('');if(cur)sel.value=cur}
 
-// Schedule of one queue for one Kyiv date: {s:'24 letters', kind:'fact'|'week'}
-function schedule(q,date,wd,ds=data){
-  if(!ds)return null;
+// Schedule of one group for one Kyiv date: {s:'24 letters', kind:'fact'|'week'}
+function schedule(q,date,wd,ds){
+  if(!ds||!q)return null;
   for(const [ts,groups] of Object.entries(ds.fact||{})){if(kyiv(new Date(ts*1000)).date===date&&groups[q])return{s:groups[q],kind:'fact'}}
   if(ds!==data&&data){const m=schedule(q,date,wd,data);if(m&&m.kind==='fact')return m}
   const w=ds.week?.[q]?.[wd];if(w)return{s:w,kind:'week'};
-  return ds!==data?schedule(q,date,wd,data):null;
+  return ds!==data&&data?schedule(q,date,wd,data):null;
 }
 const halves=s=>s.split('').flatMap(c=>HALF[c]||HALF.y);
 const hm=min=>`${String(Math.floor(min/60)%24).padStart(2,'0')}:${String(min%60).padStart(2,'0')}`;
+const at=min=>(min>=1440?'завтра ':'')+hm(min);
 function dur(min){const h=Math.floor(min/60),m=min%60;return h?`${h} год${m?` ${m} хв`:''}`:`${m} хв`}
 function offRanges(sl){const out=[];let st=-1;sl.forEach((v,i)=>{const o=v!=='on';if(o&&st<0)st=i;if(!o&&st>=0){out.push([st,i]);st=-1}});if(st>=0)out.push([st,48]);return out.map(([a,b])=>`${hm(a*30)}–${b===48?'24:00':hm(b*30)}`)}
+function noticeMin(t,date){const m=String(t).match(/(\d{1,2}):(\d{2})\s+(\d{2})\.(\d{2})\.(\d{4})/);if(!m)return null;const days=Math.round((Date.parse(`${m[5]}-${m[4]}-${m[3]}`)-Date.parse(date))/864e5);return days*1440+(+m[1])*60+(+m[2])}
+const BAD={street_not_found:'ДТЕК не знайшов цю вулицю. Перевірте назву в секреті ADDRESSES.',house_not_found:'ДТЕК не знайшов цей будинок. Перевірте номер у секреті ADDRESSES.',other_operator:'Будинок обслуговує інший оператор, графіка ДТЕК для нього немає.',building_managed:'Будинок живиться від чужих мереж: графік встановлює їхній власник.',no_group:'ДТЕК не дав цьому будинку графіка.'};
 
-function strip(sl,nowMin){
-  const cells=sl.map(v=>`<i class="${v==='on'?'':v}"></i>`).join('');
-  const mark=nowMin==null?'':`<b class="now" style="left:calc(${(nowMin/1440*100).toFixed(2)}% - 1px)"></b>`;
-  return`<div class="strip" role="img" aria-label="Графік по півгодинах">${cells}${mark}</div><div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>`;
-}
-
-// DTEK writes notice times as «16:10 16.12.2026»; the result is minutes since the Kyiv midnight of `date`
-function noticeMin(t,date){const m=String(t).match(/(\d{1,2}):(\d{2})\s+(\d{2})\.(\d{2})\.(\d{4})/);if(!m)return null;const d=`${m[5]}-${m[4]}-${m[3]}`;const days=Math.round((Date.parse(d)-Date.parse(date))/864e5);return days*1440+(+m[1])*60+(+m[2])}
-const BAD={street_not_found:'ДТЕК не знайшов таку вулицю. Перевірте її назву в секреті ADDRESSES.',house_not_found:'ДТЕК не знайшов такий будинок на цій вулиці. Перевірте номер у секреті ADDRESSES.',other_operator:'Будинок обслуговує інший оператор (ЦЕК), графіка ДТЕК для нього немає.',building_managed:'Будинок живиться від мереж, які обслуговує не ДТЕК: графік встановлює власник мереж.',no_group:'ДТЕК не дав цьому будинку графіка.'};
-
-const WORD={on:'Світло є',off:'Світла немає',maybe:'Можливе відключення'};
-function card(it,now){
-  const ds=it.dtek?srv:data;
+// Everything a row needs: the state now, until when, and the day strips
+function info(it,now){
+  const q=it.dtek?(it.groups||[])[0]:it.q,ds=it.dtek?srv:data;
+  if(it.dtek&&it.status!=='ok')return{q,bad:BAD[it.status]||'Немає даних для цієї адреси.'};
   const tmr=kyiv(new Date(Date.now()+864e5));
-  const q=it.dtek?(it.groups||[])[0]:it.q;
-  const title=it.dtek?(labels[it.name]||it.name):it.name;
-  const sub=it.dtek?(labels[it.name]&&labels[it.name]!==it.name?'':''):it.addr;
-  const badge=it.dtek?'Індивідуальний':`Черга ${esc(q)}`;
-  const head=`<div class="top"><div><div class="name">${esc(title)}${it.sample?' <span class="addr">· приклад</span>':''}</div><div class="addr">${it.dtek?'За даними ДТЕК'+(q?` · група ${esc(q)}`:''):esc(sub)}</div></div><span class="q">${badge}</span></div>`;
-  const acts=it.sample?'<div class="acts"><span class="addr">Додайте свою адресу нижче, і приклад зникне.</span></div>'
-    :it.dtek?`<div class="acts" data-ren="${esc(it.name)}"><button type="button" data-rename="${esc(it.name)}">Перейменувати</button></div>`
-    :`<div class="acts"><button type="button" data-edit="${esc(it.id)}">Змінити</button><button type="button" data-del="${esc(it.id)}">Видалити</button></div>`;
-  if(it.dtek&&it.status!=='ok')return`<article class="card">${head}<p class="empty">${BAD[it.status]||'Немає даних для цієї адреси.'}</p>${acts}</article>`;
   const today=schedule(q,now.date,now.wd,ds),tom=schedule(q,tmr.date,tmr.wd,ds);
-  if(!today)return`<article class="card">${head}<p class="empty">Для черги ${esc(q)} у графіках даних немає. Перевірте номер черги.</p>${acts}</article>`;
-  const a=halves(today.s),b=tom?halves(tom.s):[],all=a.concat(b);
-  const nowMin=now.h*60+now.m,i=Math.floor(nowMin/30);
-  let st=a[i],next;
-  // DTEK's own notice about an outage at this house overrides the schedule while it lasts
-  const o=it.dtek&&it.outage,oS=o?noticeMin(o.start,now.date):null,oE=o?noticeMin(o.end,now.date):null;
-  const noticeNow=o&&oS!=null&&oS<=nowMin&&(oE==null||nowMin<oE);
-  let j=i+1;while(j<all.length&&all[j]===st)j++;
-  if(noticeNow){st='off';next=oE!=null?`За повідомленням ДТЕК орієнтовно до <b>${hm(oE)}</b>${oE>=1440?' (завтра)':''} · ще ${dur(oE-nowMin)}`:'За повідомленням ДТЕК'}
-  else if(j<all.length){const at=j*30,left=at-nowMin,verb=st==='on'?(all[j]==='maybe'?'Можливе відключення':'Вимкнуть'):(all[j]==='on'?'Увімкнуть':'Далі можливе відключення');next=`${verb} ${at>=1440?'завтра ':''}о <b>${hm(at)}</b> · через ${dur(left)}`}
-  else next=all.length>48?'Без змін до кінця завтрашнього дня':'Без змін до кінця дня';
-  const note=o?`<div class="notice"><b>${esc(o.reason||'Повідомлення ДТЕК')}</b>${o.start?`<br>Початок: ${esc(o.start)}`:''}${o.end?`<br>Орієнтовне відновлення: ${esc(o.end)}`:''}</div>`:'';
-  const dayBlock=(title,s,sl,mark)=>`<div class="day"><h3>${title} <span>${s.kind==='fact'?'графік':'ймовірний графік'}</span></h3>${strip(sl,mark)}<p class="offs">${(r=>r.length?'Без світла: '+r.join(', '):'Відключень не заплановано')(offRanges(sl))}</p></div>`;
-  return`<article class="card${it.sample?' sample':''}">${head}
-    <div class="status"><span class="dot ${st}"></span><div><div class="big">${WORD[st]}</div><div class="next">${next}</div></div></div>
-    ${note}
-    ${dayBlock('Сьогодні, '+esc(dayFmt.format(new Date())),today,a,nowMin)}
-    ${tom?dayBlock('Завтра, '+esc(dayFmt.format(new Date(Date.now()+864e5))),tom,b,null):''}
-    ${acts}</article>`;
+  if(!today)return{q,bad:'Графіка для цієї адреси поки немає.'};
+  const a=halves(today.s),b=tom?halves(tom.s):[],all=a.concat(b),nowMin=now.h*60+now.m,i=Math.floor(nowMin/30);
+  let st=a[i],until=null,fromNotice=false;
+  const o=it.dtek?it.outage:null,oS=o?noticeMin(o.start,now.date):null,oE=o?noticeMin(o.end,now.date):null;
+  if(o&&oS!=null&&oS<=nowMin&&(oE==null||nowMin<oE)){st='off';until=oE;fromNotice=true}
+  else{let j=i+1;while(j<all.length&&all[j]===st)j++;if(j<all.length)until=j*30}
+  return{q,st,until,fromNotice,o,today,tom,a,b,nowMin,tmr};
+}
+const PILL={on:u=>u!=null?`є світло до ${at(u)}`:'світло є',off:u=>u!=null?`немає до ${at(u)}`:'світла немає',maybe:u=>u!=null?`можливо до ${at(u)}`:'можливе відключення'};
+
+function strip(sl,mark){
+  return`<div class="strip" role="img" aria-label="Графік по півгодинах">${sl.map(v=>`<i class="${v==='on'?'':v}"></i>`).join('')}${mark==null?'':`<b class="now" style="left:calc(${(mark/1440*100).toFixed(2)}% - 1px)"></b>`}</div><div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>`;
+}
+function row(it,now){
+  const f=info(it,now),id=it.dtek?'d:'+it.name:'q:'+it.id;
+  const title=it.dtek?(labels[it.name]||it.name):it.name;
+  const sub=it.dtek?'':`${it.addr?esc(it.addr)+' · ':''}черга ${esc(it.q)}`;
+  const st=f.bad?'none':f.st;
+  const pill=f.bad?'немає даних':PILL[f.st](f.until);
+  const acts=it.sample?'<p class="empty">Це приклад. Ваші адреси з’являться тут.</p>'
+    :it.dtek?`<div class="acts"><button type="button" class="soft" data-rename="${esc(it.name)}">Перейменувати</button></div>`
+    :`<div class="acts"><button type="button" class="soft" data-edit="${esc(it.id)}">Змінити</button><button type="button" class="soft" data-del="${esc(it.id)}">Видалити</button></div>`;
+  let body;
+  if(f.bad)body=`<p class="empty">${f.bad}</p>${acts}`;
+  else{
+    const left=f.until!=null?` · ще ${dur(f.until-f.nowMin)}`:'';
+    const line=f.fromNotice?`За повідомленням ДТЕК світла немає орієнтовно до <b>${at(f.until)}</b>${left}`
+      :f.until!=null?`${f.st==='on'?'Вимкнуть':f.st==='off'?'Увімкнуть':'Зміниться'} о <b>${at(f.until)}</b>${left}`:'Без змін до кінця доби';
+    const note=f.o?`<div class="notice"><strong>${esc(f.o.reason||'Повідомлення ДТЕК')}</strong>${f.o.start?`Початок: ${esc(f.o.start)}<br>`:''}${f.o.end?`Орієнтовне відновлення: ${esc(f.o.end)}`:''}</div>`:'';
+    const day=(t,s,sl,mark)=>`<div class="day"><h3>${t} <span>${s.kind==='fact'?'графік':'ймовірний'}</span></h3>${strip(sl,mark)}<p class="offs">${(r=>r.length?'Без світла: '+r.join(', '):'Відключень не заплановано')(offRanges(sl))}</p></div>`;
+    body=`<div class="status">${line}${it.dtek?'<div class="sub">Індивідуальний графік ДТЕК'+(f.q?' · група '+esc(f.q):'')+'</div>':''}</div>${note}${day('Сьогодні, '+esc(dayFmt.format(new Date())),f.today,f.a,f.nowMin)}${f.tom?day('Завтра, '+esc(dayFmt.format(new Date(Date.now()+864e5))),f.tom,f.b,null):''}${acts}`;
+  }
+  return{st,html:`<details class="row" data-id="${esc(id)}"${open.has(id)?' open':''}><summary><span class="dot ${st}"></span><span><div class="nm">${esc(title)}</div>${sub?`<div class="sub">${sub}</div>`:''}</span><span class="pill ${st==='on'?'':st}">${pill}</span></summary><div class="body">${body}</div></details>`};
 }
 
 function render(){
   if(!data&&!srv)return;
   const now=kyiv(new Date());
   const mine=(srv?.addresses||[]).map(x=>({...x,dtek:true}));
-  const shown=mine.concat(items.length||mine.length?items:sample);
-  $('list').innerHTML=shown.map(it=>card(it,now)).join('');
-  const src=$('src');
-  if(srv&&srvLive){src.textContent='Наживо з ДТЕК';src.className='badge'}
-  else if(source==='live'){src.textContent='Наживо';src.className='badge'}
-  else{src.textContent='Збережені дані';src.className='badge stale'}
-  $('upd').textContent=srv?.notesUpdate?'ДТЕК оновив '+srv.notesUpdate:data?.lastUpdated?'Оновлено '+stampFmt.format(new Date(data.lastUpdated)):'';
+  const all=mine.concat(items),list=all.length?all:[{id:'sample',name:'Приклад',addr:'вул. Прикладна, 1',q:'3.1',sample:true}];
+  const rows=list.map(it=>row(it,now));
+  if(document.activeElement?.matches?.('[data-rin]'))return;
+  $('list').innerHTML=rows.map(r=>r.html).join('');
+  const on=rows.filter(r=>r.st==='on').length,off=rows.filter(r=>r.st==='off').length;
+  $('summary').innerHTML=all.length?`Зараз світло є на <b>${on}</b> з ${rows.length} адрес${off?`, немає на <b>${off}</b>`:''}`:'';
+  const s=$('src');
+  if(srv){s.textContent='Наживо з ДТЕК';s.className='badge live'}else if(source==='live'){s.textContent='Наживо';s.className='badge live'}else{s.textContent='Немає зв’язку';s.className='badge'}
+  $('upd').textContent=srv?.notesUpdate?'оновлено '+srv.notesUpdate:data?.lastUpdated?'оновлено '+stampFmt.format(new Date(data.lastUpdated)):'';
   $('attention').textContent=(data?.attention||'').replace(/​/g,'').trim();
 }
 
-// The addresses that GitHub asks DTEK about, from schedule.json beside the page
-let srv=null,srvLive=false;
-function srvUrls(){
-  const h=location.hostname,parts=location.pathname.split('/').filter(Boolean);
-  const own='schedule.json?t='+Date.now();
-  if(h.endsWith('.github.io')&&parts[0])return[`https://raw.githubusercontent.com/${h.split('.')[0]}/${parts[0]}/main/schedule.json?t=${Date.now()}`,own];
-  return[own];
-}
-async function loadSrv(){
-  for(const u of srvUrls()){
-    try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const j=await r.json();if(j&&Array.isArray(j.addresses)){srv=j;srvLive=true;render();return}}catch(e){}
-  }
-}
+// Rows keep their open state between refreshes and visits
+$('list').addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details.row'))return;d.open?open.add(d.dataset.id):open.delete(d.dataset.id);store.set(OKEY,[...open])},true);
+$('list').addEventListener('click',e=>{
+  const rn=e.target.closest('[data-rename]'),rs=e.target.closest('[data-rsave]'),ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');
+  if(rn){const k=rn.dataset.rename,box=rn.parentElement;box.innerHTML=`<label>Назва на цьому телефоні<input data-rin value="${esc(labels[k]||k)}" maxlength="60"></label><button type="button" data-rsave="${esc(k)}">Зберегти</button>`;box.querySelector('input').focus();return}
+  if(rs){const k=rs.dataset.rsave,v=rs.parentElement.querySelector('input').value.trim();if(v&&v!==k)labels[k]=v;else delete labels[k];store.set(LKEY,labels);rs.blur();render();return}
+  if(ed){const it=items.find(x=>x.id===ed.dataset.edit);if(!it)return;editing=it.id;$('fName').value=it.name;$('fAddr').value=it.addr;$('fQ').value=it.q;$('fSave').textContent='Зберегти';$('fCancel').hidden=false;const d=$('more').querySelector('details');d.open=true;d.scrollIntoView({behavior:'smooth'});return}
+  if(dl){const idx=items.findIndex(x=>x.id===dl.dataset.del);if(idx<0)return;const it=items[idx];items.splice(idx,1);store.set(KEY,items);render();toast(`«${it.name}» видалено`,()=>{items.splice(idx,0,it)})}
+});
+$('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-rin]')){e.preventDefault();e.target.closest('.acts').querySelector('[data-rsave]').click()}});
 
-// Local names for the DTEK addresses: kept only on this phone
-const LKEY='svitlo.labels.v1';
-let labels={};try{labels=JSON.parse(localStorage.getItem(LKEY)||'{}')||{}}catch(e){}
-function saveLabels(){try{localStorage.setItem(LKEY,JSON.stringify(labels))}catch(e){}}
-// A link with #n=<base64 JSON> sets the names once, then the hash is cleared
-(function(){const m=location.hash.match(/^#n=(.+)$/);if(!m)return;try{const t=decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))));Object.assign(labels,JSON.parse(t));saveLabels()}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
-
-// Storage: this browser first, then the person's private db when the page has one
-function readLocal(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}
-  if(dbRef)dbRef.set({items}).catch(()=>{});
-}
-async function initDb(){
-  try{
-    if(!(window.claude&&window.claude.use))return;
-    const d=await window.claude.use('db'),u=await window.claude.use('user');
-    if(!d||!u)return;
-    const id=await u.id();if(!id)return;
-    db=d;dbRef=db.doc('data/users/'+id+'/addresses');
-    const snap=await Promise.race([dbRef.get(),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
-    const stored=snap&&snap.exists?(snap.data().items||[]):null;
-    if(stored&&stored.length){items=stored.map(x=>({...x}));try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}render()}
-    else if(!(snap&&snap.metadata&&snap.metadata.fromCache)&&items.length)save();
-  }catch(e){}
-}
-
-// Form
-function resetForm(){editing=null;$('f').reset();$('ftitle').textContent='Додати адресу';$('fSave').textContent='Додати';$('fCancel').hidden=true;$('err').textContent=''}
+function resetForm(){editing=null;$('f').reset();$('fSave').textContent='Додати';$('fCancel').hidden=true;$('err').textContent=''}
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
   const name=$('fName').value.trim(),addr=$('fAddr').value.trim(),q=$('fQ').value;
   if(!name&&!addr){$('err').textContent='Вкажіть назву або адресу.';return}
   if(!q){$('err').textContent='Оберіть чергу.';return}
-  if(editing){Object.assign(items.find(x=>x.id===editing),{name:name||addr,addr,q})}
+  if(editing)Object.assign(items.find(x=>x.id===editing),{name:name||addr,addr,q});
   else items.push({id:Date.now().toString(36),name:name||addr,addr:name?addr:'',q});
-  save();resetForm();render();
-  $('list').scrollIntoView({behavior:'smooth',block:'start'});
+  store.set(KEY,items);resetForm();render();$('list').scrollIntoView({behavior:'smooth'});
 });
 $('fCancel').addEventListener('click',resetForm);
-$('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-rin]')){e.preventDefault();e.target.closest('.acts').querySelector('[data-rsave]').click()}});
-$('list').addEventListener('click',e=>{
-  const rn=e.target.closest('[data-rename]'),rs=e.target.closest('[data-rsave]');
-  if(rn){const k=rn.dataset.rename,box=rn.parentElement;box.innerHTML=`<label style="flex:1">Назва на цьому телефоні<input data-rin value="${esc(labels[k]||k)}" maxlength="60"></label><button type="button" data-rsave="${esc(k)}">Зберегти</button>`;box.querySelector('input').focus();return}
-  if(rs){const k=rs.dataset.rsave,v=rs.parentElement.querySelector('input').value.trim();if(v&&v!==k)labels[k]=v;else delete labels[k];saveLabels();render();return}
-  const ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');
-  if(ed){const it=items.find(x=>x.id===ed.dataset.edit);if(!it)return;editing=it.id;$('fName').value=it.name;$('fAddr').value=it.addr;$('fQ').value=it.q;$('ftitle').textContent='Змінити адресу';$('fSave').textContent='Зберегти';$('fCancel').hidden=false;$('form').scrollIntoView({behavior:'smooth'});$('fName').focus({preventScroll:true})}
-  if(dl){const idx=items.findIndex(x=>x.id===dl.dataset.del);if(idx<0)return;const it=items[idx];items.splice(idx,1);save();render();toast(`«${it.name}» видалено`,()=>{items.splice(idx,0,it)})}
-});
-let tTimer;
-function toast(msg,undo){removed=undo||null;$('tMsg').textContent=msg;$('tUndo').hidden=!undo;$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true;removed=null},7000)}
-$('tUndo').addEventListener('click',()=>{if(removed){removed();removed=null;save();render()}$('toast').hidden=true});
 
-// Backup as plain text: one line per address, «Назва | Адреса | Черга»
+let tTimer;
+function toast(msg,undo){undoFn=undo||null;$('tMsg').textContent=msg;$('tUndo').hidden=!undo;$('toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>{$('toast').hidden=true;undoFn=null},7000)}
+$('tUndo').addEventListener('click',()=>{if(undoFn){undoFn();undoFn=null;store.set(KEY,items);render()}$('toast').hidden=true});
+
 const adr=n=>{const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'адресу':a>=2&&a<=4&&(b<12||b>14)?'адреси':'адрес')};
 const clean=s=>String(s).replace(/\|/g,'/').trim();
-function listText(){return items.map(x=>`${clean(x.name)} | ${clean(x.addr)} | ${x.q}`).join('\n')}
 $('bCopy').addEventListener('click',async()=>{
-  if(!items.length){$('bMsg').textContent='Список порожній: спершу додайте адреси.';return}
-  const t=listText();$('bText').value=t;
-  try{await navigator.clipboard.writeText(t);$('bMsg').textContent=`Скопійовано ${adr(items.length)}. Вставте їх у нотатки.`}
-  catch(e){$('bText').focus();$('bText').select();$('bMsg').textContent='Текст у полі нижче: виділіть його й скопіюйте вручну.'}
+  if(!items.length){$('bMsg').textContent='Тут поки немає адрес за чергою.';return}
+  const t=items.map(x=>`${clean(x.name)} | ${clean(x.addr)} | ${x.q}`).join('\n');$('bText').value=t;
+  try{await navigator.clipboard.writeText(t);$('bMsg').textContent=`Скопійовано ${adr(items.length)}.`}
+  catch(e){$('bText').focus();$('bText').select();$('bMsg').textContent='Виділіть текст у полі й скопіюйте вручну.'}
 });
 $('bRestore').addEventListener('click',()=>{
-  const lines=$('bText').value.split('\n').map(l=>l.trim()).filter(Boolean);
   const known=new Set(data?data.names:[]),got=[],bad=[];
-  lines.forEach((l,n)=>{
-    const p=l.split('|').map(s=>s.trim());
-    const q=(p[p.length-1]||'').replace(/^черга\s*/i,'');
-    const ok=p.length>=2&&/^\d+\.\d+$/.test(q)&&(!known.size||known.has(q));
-    if(!ok){bad.push(n+1);return}
-    const name=p[0],addr=p.length>2?p.slice(1,-1).join(' / '):'';
-    got.push({id:Date.now().toString(36)+n,name:name||addr||('Черга '+q),addr,q});
+  $('bText').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach((l,n)=>{
+    const p=l.split('|').map(s=>s.trim()),q=(p[p.length-1]||'').replace(/^черга\s*/i,'');
+    if(!(p.length>=2&&/^\d+\.\d+$/.test(q)&&(!known.size||known.has(q)))){bad.push(n+1);return}
+    const addr=p.length>2?p.slice(1,-1).join(' / '):'';got.push({id:Date.now().toString(36)+n,name:p[0]||addr||('Черга '+q),addr,q});
   });
-  if(!got.length){$('bMsg').textContent='Не знайшов жодної адреси. Перевірте формат: Назва | Адреса | Черга.';return}
-  const prev=items;items=got;save();render();
+  if(!got.length){$('bMsg').textContent='Не знайшов жодної адреси. Формат: Назва | Адреса | Черга.';return}
+  const prev=items;items=got;store.set(KEY,items);render();
   $('bMsg').textContent=`Відновлено ${adr(got.length)}`+(bad.length?`. Пропущено рядки: ${bad.join(', ')}.`:'.');
   toast(`Відновлено ${adr(got.length)}`,()=>{items=prev});
-  $('list').scrollIntoView({behavior:'smooth',block:'start'});
 });
 
-items=readLocal();
-load();loadSrv();initDb();
+load();loadSrv();
 setInterval(render,30000);
 setInterval(()=>{load();loadSrv()},10*60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();load();loadSrv()}});
