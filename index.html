@@ -67,6 +67,8 @@ header h1{font-size:clamp(32px,6vw,52px);font-weight:800}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .acts button{min-height:40px;font-size:14px;border-width:1.5px;padding:0 12px}
 .empty{color:var(--mute)}
+.notice{background:color-mix(in srgb,#ff5a1f 14%,transparent);border-left:4px solid #ff5a1f;border-radius:8px;padding:10px 12px;font-size:15px}
+.acts label{color:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);padding:4px 0 8px}
 .legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:var(--on)}
 .legend .l-off::before{background:var(--off)}
@@ -174,9 +176,12 @@ function fillQueues(){
 }
 
 // Schedule of one queue for one Kyiv date: {s:'24 letters', kind:'fact'|'week'}
-function schedule(q,date,wd){
-  for(const [ts,groups] of Object.entries(data.fact||{})){if(kyiv(new Date(ts*1000)).date===date&&groups[q])return{s:groups[q],kind:'fact'}}
-  const w=data.week?.[q]?.[wd];return w?{s:w,kind:'week'}:null;
+function schedule(q,date,wd,ds=data){
+  if(!ds)return null;
+  for(const [ts,groups] of Object.entries(ds.fact||{})){if(kyiv(new Date(ts*1000)).date===date&&groups[q])return{s:groups[q],kind:'fact'}}
+  if(ds!==data&&data){const m=schedule(q,date,wd,data);if(m&&m.kind==='fact')return m}
+  const w=ds.week?.[q]?.[wd];if(w)return{s:w,kind:'week'};
+  return ds!==data?schedule(q,date,wd,data):null;
 }
 const halves=s=>s.split('').flatMap(c=>HALF[c]||HALF.y);
 const hm=min=>`${String(Math.floor(min/60)%24).padStart(2,'0')}:${String(min%60).padStart(2,'0')}`;
@@ -189,39 +194,79 @@ function strip(sl,nowMin){
   return`<div class="strip" role="img" aria-label="Графік по півгодинах">${cells}${mark}</div><div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>`;
 }
 
+// DTEK writes notice times as «16:10 16.12.2026»; the result is minutes since the Kyiv midnight of `date`
+function noticeMin(t,date){const m=String(t).match(/(\d{1,2}):(\d{2})\s+(\d{2})\.(\d{2})\.(\d{4})/);if(!m)return null;const d=`${m[5]}-${m[4]}-${m[3]}`;const days=Math.round((Date.parse(d)-Date.parse(date))/864e5);return days*1440+(+m[1])*60+(+m[2])}
+const BAD={street_not_found:'ДТЕК не знайшов таку вулицю. Перевірте її назву в секреті ADDRESSES.',house_not_found:'ДТЕК не знайшов такий будинок на цій вулиці. Перевірте номер у секреті ADDRESSES.',other_operator:'Будинок обслуговує інший оператор (ЦЕК), графіка ДТЕК для нього немає.',building_managed:'Будинок живиться від мереж, які обслуговує не ДТЕК: графік встановлює власник мереж.',no_group:'ДТЕК не дав цьому будинку графіка.'};
+
 const WORD={on:'Світло є',off:'Світла немає',maybe:'Можливе відключення'};
 function card(it,now){
+  const ds=it.dtek?srv:data;
   const tmr=kyiv(new Date(Date.now()+864e5));
-  const today=schedule(it.q,now.date,now.wd),tom=schedule(it.q,tmr.date,tmr.wd);
-  const head=`<div class="top"><div><div class="name">${esc(it.name)}${it.sample?' <span class="addr">· приклад</span>':''}</div><div class="addr">${esc(it.addr)}</div></div><span class="q">Черга ${esc(it.q)}</span></div>`;
+  const q=it.dtek?(it.groups||[])[0]:it.q;
+  const title=it.dtek?(labels[it.name]||it.name):it.name;
+  const sub=it.dtek?(labels[it.name]&&labels[it.name]!==it.name?'':''):it.addr;
+  const badge=it.dtek?'Індивідуальний':`Черга ${esc(q)}`;
+  const head=`<div class="top"><div><div class="name">${esc(title)}${it.sample?' <span class="addr">· приклад</span>':''}</div><div class="addr">${it.dtek?'За даними ДТЕК'+(q?` · група ${esc(q)}`:''):esc(sub)}</div></div><span class="q">${badge}</span></div>`;
   const acts=it.sample?'<div class="acts"><span class="addr">Додайте свою адресу нижче, і приклад зникне.</span></div>'
+    :it.dtek?`<div class="acts" data-ren="${esc(it.name)}"><button type="button" data-rename="${esc(it.name)}">Перейменувати</button></div>`
     :`<div class="acts"><button type="button" data-edit="${esc(it.id)}">Змінити</button><button type="button" data-del="${esc(it.id)}">Видалити</button></div>`;
-  if(!today)return`<article class="card">${head}<p class="empty">Для черги ${esc(it.q)} у графіках даних немає. Перевірте номер черги.</p>${acts}</article>`;
+  if(it.dtek&&it.status!=='ok')return`<article class="card">${head}<p class="empty">${BAD[it.status]||'Немає даних для цієї адреси.'}</p>${acts}</article>`;
+  const today=schedule(q,now.date,now.wd,ds),tom=schedule(q,tmr.date,tmr.wd,ds);
+  if(!today)return`<article class="card">${head}<p class="empty">Для черги ${esc(q)} у графіках даних немає. Перевірте номер черги.</p>${acts}</article>`;
   const a=halves(today.s),b=tom?halves(tom.s):[],all=a.concat(b);
-  const nowMin=now.h*60+now.m,i=Math.floor(nowMin/30),st=a[i];
+  const nowMin=now.h*60+now.m,i=Math.floor(nowMin/30);
+  let st=a[i],next;
+  // DTEK's own notice about an outage at this house overrides the schedule while it lasts
+  const o=it.dtek&&it.outage,oS=o?noticeMin(o.start,now.date):null,oE=o?noticeMin(o.end,now.date):null;
+  const noticeNow=o&&oS!=null&&oS<=nowMin&&(oE==null||nowMin<oE);
   let j=i+1;while(j<all.length&&all[j]===st)j++;
-  let next;
-  if(j<all.length){const at=j*30,left=at-nowMin,verb=st==='on'?(all[j]==='maybe'?'Можливе відключення':'Вимкнуть'):(all[j]==='on'?'Увімкнуть':'Далі можливе відключення');next=`${verb} ${at>=1440?'завтра ':''}о <b>${hm(at)}</b> · через ${dur(left)}`}
+  if(noticeNow){st='off';next=oE!=null?`За повідомленням ДТЕК орієнтовно до <b>${hm(oE)}</b>${oE>=1440?' (завтра)':''} · ще ${dur(oE-nowMin)}`:'За повідомленням ДТЕК'}
+  else if(j<all.length){const at=j*30,left=at-nowMin,verb=st==='on'?(all[j]==='maybe'?'Можливе відключення':'Вимкнуть'):(all[j]==='on'?'Увімкнуть':'Далі можливе відключення');next=`${verb} ${at>=1440?'завтра ':''}о <b>${hm(at)}</b> · через ${dur(left)}`}
   else next=all.length>48?'Без змін до кінця завтрашнього дня':'Без змін до кінця дня';
+  const note=o?`<div class="notice"><b>${esc(o.reason||'Повідомлення ДТЕК')}</b>${o.start?`<br>Початок: ${esc(o.start)}`:''}${o.end?`<br>Орієнтовне відновлення: ${esc(o.end)}`:''}</div>`:'';
   const dayBlock=(title,s,sl,mark)=>`<div class="day"><h3>${title} <span>${s.kind==='fact'?'графік':'ймовірний графік'}</span></h3>${strip(sl,mark)}<p class="offs">${(r=>r.length?'Без світла: '+r.join(', '):'Відключень не заплановано')(offRanges(sl))}</p></div>`;
   return`<article class="card${it.sample?' sample':''}">${head}
     <div class="status"><span class="dot ${st}"></span><div><div class="big">${WORD[st]}</div><div class="next">${next}</div></div></div>
+    ${note}
     ${dayBlock('Сьогодні, '+esc(dayFmt.format(new Date())),today,a,nowMin)}
     ${tom?dayBlock('Завтра, '+esc(dayFmt.format(new Date(Date.now()+864e5))),tom,b,null):''}
     ${acts}</article>`;
 }
 
 function render(){
-  if(!data)return;
+  if(!data&&!srv)return;
   const now=kyiv(new Date());
-  const shown=items.length?items:sample;
+  const mine=(srv?.addresses||[]).map(x=>({...x,dtek:true}));
+  const shown=mine.concat(items.length||mine.length?items:sample);
   $('list').innerHTML=shown.map(it=>card(it,now)).join('');
   const src=$('src');
-  if(source==='live'){src.textContent='Наживо';src.className='badge'}
+  if(srv&&srvLive){src.textContent='Наживо з ДТЕК';src.className='badge'}
+  else if(source==='live'){src.textContent='Наживо';src.className='badge'}
   else{src.textContent='Збережені дані';src.className='badge stale'}
-  $('upd').textContent=data.lastUpdated?'Оновлено '+stampFmt.format(new Date(data.lastUpdated)):'';
-  $('attention').textContent=(data.attention||'').replace(/​/g,'').trim();
+  $('upd').textContent=srv?.notesUpdate?'ДТЕК оновив '+srv.notesUpdate:data?.lastUpdated?'Оновлено '+stampFmt.format(new Date(data.lastUpdated)):'';
+  $('attention').textContent=(data?.attention||'').replace(/​/g,'').trim();
 }
+
+// The addresses that GitHub asks DTEK about, from schedule.json beside the page
+let srv=null,srvLive=false;
+function srvUrls(){
+  const h=location.hostname,parts=location.pathname.split('/').filter(Boolean);
+  const own='schedule.json?t='+Date.now();
+  if(h.endsWith('.github.io')&&parts[0])return[`https://raw.githubusercontent.com/${h.split('.')[0]}/${parts[0]}/main/schedule.json?t=${Date.now()}`,own];
+  return[own];
+}
+async function loadSrv(){
+  for(const u of srvUrls()){
+    try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const j=await r.json();if(j&&Array.isArray(j.addresses)){srv=j;srvLive=true;render();return}}catch(e){}
+  }
+}
+
+// Local names for the DTEK addresses: kept only on this phone
+const LKEY='svitlo.labels.v1';
+let labels={};try{labels=JSON.parse(localStorage.getItem(LKEY)||'{}')||{}}catch(e){}
+function saveLabels(){try{localStorage.setItem(LKEY,JSON.stringify(labels))}catch(e){}}
+// A link with #n=<base64 JSON> sets the names once, then the hash is cleared
+(function(){const m=location.hash.match(/^#n=(.+)$/);if(!m)return;try{const t=decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))));Object.assign(labels,JSON.parse(t));saveLabels()}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
 
 // Storage: this browser first, then the person's private db when the page has one
 function readLocal(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
@@ -256,7 +301,11 @@ $('f').addEventListener('submit',e=>{
   $('list').scrollIntoView({behavior:'smooth',block:'start'});
 });
 $('fCancel').addEventListener('click',resetForm);
+$('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-rin]')){e.preventDefault();e.target.closest('.acts').querySelector('[data-rsave]').click()}});
 $('list').addEventListener('click',e=>{
+  const rn=e.target.closest('[data-rename]'),rs=e.target.closest('[data-rsave]');
+  if(rn){const k=rn.dataset.rename,box=rn.parentElement;box.innerHTML=`<label style="flex:1">Назва на цьому телефоні<input data-rin value="${esc(labels[k]||k)}" maxlength="60"></label><button type="button" data-rsave="${esc(k)}">Зберегти</button>`;box.querySelector('input').focus();return}
+  if(rs){const k=rs.dataset.rsave,v=rs.parentElement.querySelector('input').value.trim();if(v&&v!==k)labels[k]=v;else delete labels[k];saveLabels();render();return}
   const ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');
   if(ed){const it=items.find(x=>x.id===ed.dataset.edit);if(!it)return;editing=it.id;$('fName').value=it.name;$('fAddr').value=it.addr;$('fQ').value=it.q;$('ftitle').textContent='Змінити адресу';$('fSave').textContent='Зберегти';$('fCancel').hidden=false;$('form').scrollIntoView({behavior:'smooth'});$('fName').focus({preventScroll:true})}
   if(dl){const idx=items.findIndex(x=>x.id===dl.dataset.del);if(idx<0)return;const it=items[idx];items.splice(idx,1);save();render();toast(`«${it.name}» видалено`,()=>{items.splice(idx,0,it)})}
@@ -294,10 +343,10 @@ $('bRestore').addEventListener('click',()=>{
 });
 
 items=readLocal();
-load();initDb();
+load();loadSrv();initDb();
 setInterval(render,30000);
-setInterval(load,10*60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();load()}});
+setInterval(()=>{load();loadSrv()},10*60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();load();loadSrv()}});
 }
 </script>
 </body>
