@@ -1,0 +1,171 @@
+{
+ "source": "dtek-kem",
+ "scheduleUpdate": "15.12.2026 21:37",
+ "notesUpdate": "18:04 16.12.2026",
+ "fact": {
+  "1797372000": {
+   "13.1": "nnnfyyyyyynnnnnfyyynnnnn",
+   "3.1": "ysnnnyyyyynnnnnnnyyysnnn",
+   "35.1": "nfyyyyysnnnnnfyyynnnnnfy",
+   "37.1": "nnnfyyyyyynnnnnfyyynnnnn",
+   "4.1": "yynnnfyyyysnnnnnnfyyyynn",
+   "7.1": "yyyyynnnnnyyysnnnnnnyyyy",
+   "9.1": "yyyyyynnnnnnyyysnnnnnnyy"
+  }
+ },
+ "week": {
+  "13.1": {
+   "1": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "2": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "3": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "4": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "5": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "6": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "7": "yyyyyyyyyyyyyyyyyyyyyyyy"
+  },
+  "3.1": {
+   "1": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "2": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "3": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "4": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "5": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "6": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "7": "yyyyyyyyyyyyyyyyyyyyyyyy"
+  },
+  "35.1": {
+   "1": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "2": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "3": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "4": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "5": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "6": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "7": "yyyyyyyyyyyyyyyyyyyyyyyy"
+  },
+  "37.1": {
+   "1": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "2": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "3": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "4": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "5": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "6": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "7": "yyyyyyyyyyyyyyyyyyyyyyyy"
+  },
+  "4.1": {
+   "1": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "2": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "3": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "4": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "5": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "6": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "7": "yyyyyyyyyyyyyyyyyyyyyyyy"
+  },
+  "7.1": {
+   "1": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "2": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "3": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "4": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "5": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "6": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "7": "yyyyyyyyyyyyyyyyyyyyyyyy"
+  },
+  "9.1": {
+   "1": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "2": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "3": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "4": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "5": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "6": "yyyyyyyyyyyyyyyyyyyyyyyy",
+   "7": "yyyyyyyyyyyyyyyyyyyyyyyy"
+  }
+ },
+ "names": {
+  "13.1": "Черга 13.1",
+  "3.1": "Черга 3.1",
+  "35.1": "Черга 35.1",
+  "37.1": "Черга 37.1",
+  "4.1": "Черга 4.1",
+  "7.1": "Черга 7.1",
+  "9.1": "Черга 9.1"
+ },
+ "addresses": [
+  {
+   "name": "Адреса 1",
+   "status": "ok",
+   "groups": [
+    "3.1"
+   ],
+   "outage": null
+  },
+  {
+   "name": "Адреса 2",
+   "status": "ok",
+   "groups": [
+    "3.1"
+   ],
+   "outage": null
+  },
+  {
+   "name": "Адреса 3",
+   "status": "ok",
+   "groups": [
+    "7.1"
+   ],
+   "outage": {
+    "type": "2",
+    "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
+    "start": "14:02 16.12.2026",
+    "end": "20:00 16.12.2026"
+   }
+  },
+  {
+   "name": "Адреса 4",
+   "status": "ok",
+   "groups": [
+    "13.1"
+   ],
+   "outage": null
+  },
+  {
+   "name": "Адреса 5",
+   "status": "ok",
+   "groups": [
+    "35.1"
+   ],
+   "outage": {
+    "type": "2",
+    "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
+    "start": "17:35 16.12.2026",
+    "end": "22:30 16.12.2026"
+   }
+  },
+  {
+   "name": "Адреса 6",
+   "status": "ok",
+   "groups": [
+    "4.1"
+   ],
+   "outage": null
+  },
+  {
+   "name": "Адреса 7",
+   "status": "ok",
+   "groups": [
+    "37.1"
+   ],
+   "outage": null
+  },
+  {
+   "name": "Адреса 8",
+   "status": "ok",
+   "groups": [
+    "9.1"
+   ],
+   "outage": {
+    "type": "2",
+    "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
+    "start": "15:38 16.12.2026",
+    "end": "22:00 16.12.2026"
+   }
+  }
+ ]
+}
