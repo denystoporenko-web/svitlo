@@ -1,7 +1,7 @@
 {
  "source": "dtek-kem",
  "scheduleUpdate": "17.12.2026 22:03",
- "notesUpdate": "02:48 18.12.2026",
+ "notesUpdate": "03:47 18.12.2026",
  "fact": {
   "1797544800": {
    "13.1": "yyyynnnnfyyysnnnnnnfyyyy",
@@ -150,12 +150,7 @@
    "groups": [
     "9.1"
    ],
-   "outage": {
-    "type": "2",
-    "reason": "Аварійні ремонтні роботи",
-    "start": "00:12 18.12.2026",
-    "end": "04:16 18.12.2026"
-   }
+   "outage": null
   }
  ]
 }
