@@ -1,7 +1,7 @@
 {
  "source": "dtek-kem",
  "scheduleUpdate": "17.12.2026 22:03",
- "notesUpdate": "10:20 18.12.2026",
+ "notesUpdate": "11:03 18.12.2026",
  "fact": {
   "1797544800": {
    "13.1": "yyyynnnnfyyysnnnnnnfyyyy",
@@ -123,12 +123,7 @@
    "groups": [
     "13.1"
    ],
-   "outage": {
-    "type": "2",
-    "reason": "Аварійні ремонтні роботи",
-    "start": "06:04 18.12.2026",
-    "end": "12:30 18.12.2026"
-   }
+   "outage": null
   },
   {
    "name": "Адреса 5",
