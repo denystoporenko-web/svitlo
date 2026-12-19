@@ -1,16 +1,16 @@
 {
  "source": "dtek-kem",
- "scheduleUpdate": "17.12.2026 22:03",
- "notesUpdate": "18:06 18.12.2026",
+ "scheduleUpdate": "18.12.2026 21:50",
+ "notesUpdate": "13:46 19.12.2026",
  "fact": {
-  "1797544800": {
-   "13.1": "yyyynnnnfyyysnnnnnnfyyyy",
-   "3.1": "yyyyysnnnnfyyynnnnnnnyyy",
-   "35.1": "ysnnnfyyyysnnnnnnfyyynnn",
-   "37.1": "yyyynnnnfyyysnnnnnnfyyyy",
-   "4.1": "yyyyysnnnnnyyysnnnnnnyyy",
-   "7.1": "nnnyyyynnnnnnnyyysnnnnnn",
-   "9.1": "nnnnyyyyynnnnnnnyyysnnnn"
+  "1797631200": {
+   "13.1": "ynnnnyyyyynnnnnnnyyyynnn",
+   "3.1": "yysnnnnyyyysnnnnnnfyyyyn",
+   "35.1": "nnnyyyyynnnnnnnyyysnnnnn",
+   "37.1": "ynnnnyyyyynnnnnnnyyyynnn",
+   "4.1": "yyysnnnfyyyynnnnnnnyyyys",
+   "7.1": "yyyyyynnnnfyyyynnnnnnfyy",
+   "9.1": "nfyyyyysnnnnnfyyynnnnnny"
   }
  },
  "week": {
@@ -97,8 +97,8 @@
    "outage": {
     "type": "2",
     "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
-    "start": "14:44 18.12.2026",
-    "end": "21:00 18.12.2026"
+    "start": "12:44 19.12.2026",
+    "end": "18:30 19.12.2026"
    }
   },
   {
@@ -110,8 +110,8 @@
    "outage": {
     "type": "2",
     "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
-    "start": "14:36 18.12.2026",
-    "end": "21:00 18.12.2026"
+    "start": "12:35 19.12.2026",
+    "end": "18:30 19.12.2026"
    }
   },
   {
@@ -128,7 +128,12 @@
    "groups": [
     "13.1"
    ],
-   "outage": null
+   "outage": {
+    "type": "2",
+    "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
+    "start": "10:13 19.12.2026",
+    "end": "17:00 19.12.2026"
+   }
   },
   {
    "name": "Адреса 5",
