@@ -19,6 +19,13 @@ const addresses = (process.env.ADDRESSES || '')
   .map(([name, street, house]) => ({ name, street, house }));
 if (!addresses.length) { console.error('ADDRESSES is empty: add the secret first'); process.exit(1); }
 
+// The last good answer for each address. DTEK's site sometimes blocks a burst of questions
+// (HTTP 403), so an address it did not answer this time keeps its last known group and notice,
+// and the run still succeeds: a failed run would only send GitHub e-mails, not better data.
+let prev = {};
+try { prev = JSON.parse(await fs.readFile(OUT, 'utf8')); } catch {}
+const prevBy = new Map((prev.addresses || []).map(a => [a.name, a]));
+
 // Street names without their kind, for a forgiving comparison
 const KINDS = /^(вул\.?|вулиця|просп\.?|проспект|пров\.?|провулок|бульв\.?|бульвар|б-р|пл\.?|площа|наб\.?|набережна|шосе|узвіз|туп\.?|тупик|проїзд|алея|майдан|дорога|линия|лінія)\s*/i;
 const core = s => s.toLowerCase().replace(/[’'`ʼ]/g, '').replace(KINDS, '').replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -71,16 +78,40 @@ async function openSite(browser) {
 
 const browser = await chromium.launch({ headless: true });
 try {
-  const { page, info } = await openSite(browser);
-  const call = (method, fields = []) => page.evaluate(POST, { url: info.ajaxUrl, csrf: info.csrf, method, fields });
+  let site;
+  try { site = await openSite(browser); }
+  catch (e) {
+    console.log(`::warning::${e.message}; keeping the last schedule.json`);
+    process.exitCode = 0;
+    throw Object.assign(new Error('skip'), { skip: true });
+  }
+  let { page, info } = site;
+  const call0 = (method, fields = []) => page.evaluate(POST, { url: info.ajaxUrl, csrf: info.csrf, method, fields });
+  // On a block, wait, open the page afresh (new cookies and token) and ask once more
+  async function call(method, fields = []) {
+    try { return await call0(method, fields); }
+    catch (e) {
+      if (!/HTTP (403|429|5\d\d)/.test(e.message)) throw e;
+      console.warn(`${method}: ${e.message.slice(0, 40)}…, retrying in a moment`);
+      await sleep(15_000 + Math.random() * 10_000);
+      await page.context().close();
+      ({ page, info } = await openSite(browser));
+      return call0(method, fields);
+    }
+  }
 
   // The full street list, to turn «Хрещатик» into DTEK's own «вул. Хрещатик»
-  let streets = [];
-  try {
-    const raw = await call('getStreets');
-    const list = raw.streets ?? raw.data ?? [];
-    streets = Array.isArray(list) ? list.map(String) : Object.values(list).flat().map(String);
-  } catch (e) { console.warn('getStreets failed, using the streets as typed:', e.message); }
+  // (asked only when a street as typed gets no houses, to save questions)
+  let streets = null;
+  async function loadStreets() {
+    if (streets) return;
+    streets = [];
+    try {
+      const raw = await call('getStreets');
+      const list = raw.streets ?? raw.data ?? [];
+      streets = Array.isArray(list) ? list.map(String) : Object.values(list).flat().map(String);
+    } catch (e) { console.warn('getStreets failed, using the streets as typed:', e.message); }
+  }
 
   function matchStreet(typed) {
     if (!streets.length || streets.includes(typed)) return typed;
@@ -97,31 +128,61 @@ try {
 
   let fact = info.fact, preset = info.preset, updated = '';
   const byStreet = new Map();
-  const result = [];
-  for (const a of addresses) {
-    const street = matchStreet(a.street);
-    if (!street) { result.push({ name: a.name, status: 'street_not_found' }); console.warn(`${a.name}: street not found`); continue; }
+  let blocked = false, asked = 0, reused = 0;
+  async function houses(street) {
     if (!byStreet.has(street)) {
+      if (asked) await sleep(4000 + Math.random() * 4000);
+      asked++;
       const ans = await call('getHomeNum', [['street', street], ['updateFact', String(fact?.update || '')]]);
       if (ans.result !== true) throw new Error(`getHomeNum result=${ans.result}`);
       if (ans.fact && typeof ans.fact === 'object') fact = ans.fact;
       if (ans.preset && typeof ans.preset === 'object') preset = ans.preset;
       updated = ans.updateTimestamp || updated;
       byStreet.set(street, ans.data || {});
-      await sleep(800);
     }
-    const houses = byStreet.get(street);
-    const key = houses[a.house] ? a.house : Object.keys(houses).find(h => houseKey(h) === houseKey(a.house));
-    const e = key && houses[key];
-    if (!e) { result.push({ name: a.name, status: 'house_not_found' }); console.warn(`${a.name}: house not found`); continue; }
+    return byStreet.get(street);
+  }
+  function keep(a, why) {
+    const p = prevBy.get(a.name);
+    console.warn(`${a.name}: ${why}${p ? ', keeping the last answer' : ''}`);
+    reused++;
+    return p ? { ...p, stale: true } : { name: a.name, status: 'no_answer' };
+  }
+
+  // Start at a different address each run, so a block late in the list never starves the same ones
+  const start = Math.floor(Date.now() / 900_000) % addresses.length;
+  const order = addresses.map((_, i) => (i + start) % addresses.length);
+  const result = new Array(addresses.length);
+  for (const i of order) {
+    const a = addresses[i];
+    if (blocked) { result[i] = keep(a, 'not asked, DTEK is blocking'); continue; }
+    let found;
+    try {
+      let street = a.street, list = await houses(street);
+      if (!Object.keys(list).length) {
+        await loadStreets();
+        street = matchStreet(a.street);
+        if (!street) { result[i] = { name: a.name, status: 'street_not_found' }; console.warn(`${a.name}: street not found`); continue; }
+        list = await houses(street);
+      }
+      const key = list[a.house] ? a.house : Object.keys(list).find(h => houseKey(h) === houseKey(a.house));
+      found = key && list[key];
+    } catch (e) {
+      if (/HTTP (403|429|5\d\d)|did not open/.test(e.message)) blocked = true;
+      result[i] = keep(a, e.message.slice(0, 60));
+      continue;
+    }
+    const e = found;
+    if (!e) { result[i] = { name: a.name, status: 'house_not_found' }; console.warn(`${a.name}: house not found`); continue; }
     const groups = (e.sub_type_reason || []).filter(g => typeof g === 'string' && g);
     const outage = (e.sub_type || e.start_date || e.end_date)
       ? { type: String(e.type || ''), reason: String(e.sub_type || ''), start: String(e.start_date || ''), end: String(e.end_date || '') }
       : null;
     const status = e.cek ? 'other_operator' : e.voluntarily ? 'building_managed' : groups.length ? 'ok' : 'no_group';
-    result.push({ name: a.name, status, groups: groups.map(g => g.replace('GPV', '')), outage });
+    result[i] = { name: a.name, status, groups: groups.map(g => g.replace('GPV', '')), outage };
     console.log(`${a.name}: ${status} ${groups.join(',')}${outage ? ' + notice' : ''}`);
   }
+  if (!updated) updated = prev.notesUpdate || '';
 
   const wanted = new Set(result.flatMap(r => r.groups || []));
   const out = {
@@ -137,7 +198,10 @@ try {
     addresses: result,
   };
   await fs.writeFile(OUT, JSON.stringify(out, null, 1) + '\n');
-  console.log(`wrote ${OUT}: ${result.length} addresses, ${wanted.size} groups, schedule ${out.scheduleUpdate}`);
+  console.log(`wrote ${OUT}: ${result.length} addresses (${reused} from the last run), ${wanted.size} groups, schedule ${out.scheduleUpdate}`);
+  if (reused) console.log(`::notice::DTEK did not answer for ${reused} address(es); their last known data was kept`);
+} catch (e) {
+  if (!e.skip) { console.log(`::warning::${e.message.slice(0, 200)}; keeping the last schedule.json`); }
 } finally {
   await browser.close();
 }
