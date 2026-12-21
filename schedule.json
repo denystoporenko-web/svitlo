@@ -1,7 +1,7 @@
 {
  "source": "dtek-kem",
  "scheduleUpdate": "20.12.2026 20:28",
- "notesUpdate": "15:35 21.12.2026",
+ "notesUpdate": "16:17 21.12.2026",
  "fact": {
   "1797804000": {
    "13.1": "yyyyyynnnnnyyysnnnnnnyyy",
@@ -94,7 +94,8 @@
    "groups": [
     "3.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 2",
@@ -102,7 +103,8 @@
    "groups": [
     "3.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 3",
@@ -110,12 +112,7 @@
    "groups": [
     "7.1"
    ],
-   "outage": {
-    "type": "2",
-    "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
-    "start": "11:33 21.12.2026",
-    "end": "16:00 21.12.2026"
-   }
+   "outage": null
   },
   {
    "name": "Адреса 4",
@@ -144,7 +141,8 @@
    "groups": [
     "4.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 7",
@@ -152,7 +150,8 @@
    "groups": [
     "37.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 8",
@@ -165,7 +164,8 @@
     "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
     "start": "13:05 21.12.2026",
     "end": "18:00 21.12.2026"
-   }
+   },
+   "stale": true
   }
  ]
 }
