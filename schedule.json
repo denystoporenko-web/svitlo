@@ -1,16 +1,16 @@
 {
  "source": "dtek-kem",
- "scheduleUpdate": "22.12.2026 21:15",
- "notesUpdate": "00:35 23.12.2026",
+ "scheduleUpdate": "23.12.2026 01:15",
+ "notesUpdate": "01:20 23.12.2026",
  "fact": {
   "1797976800": {
-   "13.1": "snnyyyyyyysnnnnfyyyyynnn",
-   "3.1": "yynnnyyyyyysnnnnfyyyyysn",
-   "35.1": "nyyyyyyysnnnfyyyyynnnnyy",
-   "37.1": "snnyyyyyyysnnnnfyyyyynnn",
-   "4.1": "yyynnfyyyyyynnnnnyyyyyyy",
-   "7.1": "yyyyysnnfyyyyyysnnnfyyyy",
-   "9.1": "yyyyyyynnnfyyyyysnnnnyyy"
+   "13.1": "snnnnyyysnnnnnnfyyynnnnn",
+   "3.1": "ynnnnnfyyynnnnnnnyyysnnn",
+   "35.1": "nnnyyysnnnnnnfyyynnnnnnn",
+   "37.1": "snnnnyyysnnnnnnfyyynnnnn",
+   "4.1": "ynnnnnnyyysnnnnnnfyyynnn",
+   "7.1": "yyynnnnnnnyyysnnnnnnfyyy",
+   "9.1": "yyyyynnnnnnnyyysnnnnnnfy"
   }
  },
  "week": {
@@ -110,7 +110,12 @@
    "groups": [
     "7.1"
    ],
-   "outage": null
+   "outage": {
+    "type": "2",
+    "reason": "Аварійні ремонтні роботи",
+    "start": "23:04 22.12.2026",
+    "end": "04:37 23.12.2026"
+   }
   },
   {
    "name": "Адреса 4",
