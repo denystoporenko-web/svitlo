@@ -1,17 +1,8 @@
 {
  "source": "dtek-kem",
  "scheduleUpdate": "22.12.2026 21:15",
- "notesUpdate": "23:48 22.12.2026",
+ "notesUpdate": "00:35 23.12.2026",
  "fact": {
-  "1797890400": {
-   "13.1": "yyysnnfyyyysnnnnnnfyyyyy",
-   "3.1": "yyyyynnnfyyyynnnnnnnyyyy",
-   "35.1": "ysnnfyyyyynnnnnnfyyyynnn",
-   "37.1": "yyysnnfyyyysnnnnnnfyyyyy",
-   "4.1": "yyyyyynnnyyyysnnnnnnfyyy",
-   "7.1": "yyyyyyysnnnnnyyysnnnnnyy",
-   "9.1": "nnyyyyyysnnnnnnyyysnnnnn"
-  },
   "1797976800": {
    "13.1": "snnyyyyyyysnnnnfyyyyynnn",
    "3.1": "yynnnyyyyyysnnnnfyyyyysn",
@@ -162,8 +153,8 @@
    "outage": {
     "type": "2",
     "reason": "Аварійні ремонтні роботи",
-    "start": "22:59 22.12.2026",
-    "end": "03:06 23.12.2026"
+    "start": "22:56 22.12.2026",
+    "end": "04:00 23.12.2026"
    }
   }
  ]
