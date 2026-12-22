@@ -1,7 +1,7 @@
 {
  "source": "dtek-kem",
  "scheduleUpdate": "21.12.2026 20:35",
- "notesUpdate": "09:47 22.12.2026",
+ "notesUpdate": "10:46 22.12.2026",
  "fact": {
   "1797890400": {
    "13.1": "yyysnnfyyyysnnnnnnfyyyyy",
@@ -94,7 +94,8 @@
    "groups": [
     "3.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 2",
@@ -102,7 +103,8 @@
    "groups": [
     "3.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 3",
@@ -110,7 +112,8 @@
    "groups": [
     "7.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 4",
@@ -134,8 +137,7 @@
    "groups": [
     "4.1"
    ],
-   "outage": null,
-   "stale": true
+   "outage": null
   },
   {
    "name": "Адреса 7",
@@ -152,7 +154,8 @@
    "groups": [
     "9.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   }
  ]
 }
