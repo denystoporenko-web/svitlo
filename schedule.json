@@ -1,7 +1,7 @@
 {
  "source": "dtek-kem",
  "scheduleUpdate": "23.12.2026 19:10",
- "notesUpdate": "19:20 23.12.2026",
+ "notesUpdate": "20:04 23.12.2026",
  "fact": {
   "1797976800": {
    "13.1": "snnnnyyynnnnnnnfysnnnnnn",
@@ -94,13 +94,7 @@
    "groups": [
     "3.1"
    ],
-   "outage": {
-    "type": "2",
-    "reason": "Аварійні ремонтні роботи",
-    "start": "23:04 22.12.2026",
-    "end": "16:07 23.12.2026"
-   },
-   "stale": true
+   "outage": null
   },
   {
    "name": "Адреса 2",
@@ -108,8 +102,7 @@
    "groups": [
     "3.1"
    ],
-   "outage": null,
-   "stale": true
+   "outage": null
   },
   {
    "name": "Адреса 3",
@@ -117,8 +110,12 @@
    "groups": [
     "7.1"
    ],
-   "outage": null,
-   "stale": true
+   "outage": {
+    "type": "2",
+    "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
+    "start": "19:33 23.12.2026",
+    "end": "21:30 23.12.2026"
+   }
   },
   {
    "name": "Адреса 4",
@@ -149,7 +146,8 @@
    "groups": [
     "4.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 7",
@@ -157,7 +155,8 @@
    "groups": [
     "37.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 8",
@@ -170,7 +169,8 @@
     "reason": "Аварійні ремонтні роботи",
     "start": "05:18 23.12.2026",
     "end": "20:30 23.12.2026"
-   }
+   },
+   "stale": true
   }
  ]
 }
