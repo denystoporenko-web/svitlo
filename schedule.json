@@ -1,16 +1,16 @@
 {
  "source": "dtek-kem",
- "scheduleUpdate": "23.12.2026 01:15",
- "notesUpdate": "06:16 23.12.2026",
+ "scheduleUpdate": "23.12.2026 06:46",
+ "notesUpdate": "07:18 23.12.2026",
  "fact": {
   "1797976800": {
-   "13.1": "snnnnyyysnnnnnnfyyynnnnn",
-   "3.1": "ynnnnnfyyynnnnnnnyyysnnn",
-   "35.1": "nnnyyysnnnnnnfyyynnnnnnn",
-   "37.1": "snnnnyyysnnnnnnfyyynnnnn",
-   "4.1": "ynnnnnnyyysnnnnnnfyyynnn",
-   "7.1": "yyynnnnnnnyyysnnnnnnfyyy",
-   "9.1": "yyyyynnnnnnnyyysnnnnnnfy"
+   "13.1": "snnnnyyynnnnnnnfysnnnnnn",
+   "3.1": "ynnnnnnnysnnnnnnnfysnnnn",
+   "35.1": "nnnyyysnnnnnnnysnnnnnnnn",
+   "37.1": "snnnnyyynnnnnnnfysnnnnnn",
+   "4.1": "ynnnnnnnfynnnnnnnnyynnnn",
+   "7.1": "yyynnnnnnnnysnnnnnnnnfys",
+   "9.1": "yyyyynnnnnnnfynnnnnnnnnf"
   }
  },
  "week": {
@@ -103,7 +103,8 @@
    "groups": [
     "3.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 3",
@@ -111,7 +112,8 @@
    "groups": [
     "7.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 4",
@@ -119,7 +121,8 @@
    "groups": [
     "13.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 5",
@@ -127,7 +130,8 @@
    "groups": [
     "35.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 6",
@@ -151,8 +155,12 @@
    "groups": [
     "9.1"
    ],
-   "outage": null,
-   "stale": true
+   "outage": {
+    "type": "2",
+    "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
+    "start": "05:14 23.12.2026",
+    "end": "12:30 23.12.2026"
+   }
   }
  ]
 }
