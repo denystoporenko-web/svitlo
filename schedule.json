@@ -1,7 +1,7 @@
 {
  "source": "dtek-kem",
  "scheduleUpdate": "24.12.2026 21:10",
- "notesUpdate": "21:19 24.12.2026",
+ "notesUpdate": "22:05 24.12.2026",
  "fact": {
   "1798063200": {
    "13.1": "nnnfynnnnnnnfysnnnnnnnnn",
@@ -103,8 +103,7 @@
    "groups": [
     "3.1"
    ],
-   "outage": null,
-   "stale": true
+   "outage": null
   },
   {
    "name": "Адреса 2",
@@ -116,9 +115,8 @@
     "type": "2",
     "reason": "Аварійні ремонтні роботи",
     "start": "23:05 23.12.2026",
-    "end": "21:00 24.12.2026"
-   },
-   "stale": true
+    "end": "01:00 25.12.2026"
+   }
   },
   {
    "name": "Адреса 3",
@@ -126,8 +124,7 @@
    "groups": [
     "7.1"
    ],
-   "outage": null,
-   "stale": true
+   "outage": null
   },
   {
    "name": "Адреса 4",
@@ -163,7 +160,8 @@
    "groups": [
     "4.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 7",
