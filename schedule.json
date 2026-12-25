@@ -1,7 +1,7 @@
 {
  "source": "dtek-kem",
  "scheduleUpdate": "24.12.2026 21:10",
- "notesUpdate": "06:49 25.12.2026",
+ "notesUpdate": "07:48 25.12.2026",
  "fact": {
   "1798149600": {
    "13.1": "fynnnnnnnfysnnnnnnnnnfyn",
@@ -144,7 +144,8 @@
    "groups": [
     "4.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 7",
@@ -152,7 +153,8 @@
    "groups": [
     "37.1"
    ],
-   "outage": null
+   "outage": null,
+   "stale": true
   },
   {
    "name": "Адреса 8",
