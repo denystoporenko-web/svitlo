@@ -1,16 +1,16 @@
 {
  "source": "dtek-kem",
- "scheduleUpdate": "28.12.2026 00:26",
- "notesUpdate": "08:34 28.12.2026",
+ "scheduleUpdate": "28.12.2026 09:20",
+ "notesUpdate": "10:03 28.12.2026",
  "fact": {
   "1798408800": {
    "13.1": "yyyyyynnnnnnfynnnnnnnfyy",
-   "3.1": "nnfysnnnnnnnnyysnnnnnnyy",
+   "3.1": "nnfysnnnnnnnnnysnnnnnnyy",
    "35.1": "yyyysnnnfyyysnnnnnnfyyyy",
-   "37.1": "fysnnnnnnnnnyynnnnnnnfyy",
-   "4.1": "nnnyynnnnnnnnnyynnnnnnny",
-   "7.1": "nnnnnnfysnnnnnnnyysnnnnn",
-   "9.1": "nnnnnnnnfynnnnnnnnyyysnn"
+   "37.1": "fysnnnnnnnnnfynnnnnnnfyy",
+   "4.1": "nnnyynnnnnnnnnfynnnnnnny",
+   "7.1": "nnnnnnfysnnnnnnnnysnnnnn",
+   "9.1": "nnnnnnnnfsnnnnnnnnfyysnn"
   }
  },
  "week": {
@@ -94,8 +94,12 @@
    "groups": [
     "3.1"
    ],
-   "outage": null,
-   "stale": true
+   "outage": {
+    "type": "2",
+    "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
+    "start": "06:25 28.12.2026",
+    "end": "14:00 28.12.2026"
+   }
   },
   {
    "name": "Адреса 2",
@@ -103,8 +107,12 @@
    "groups": [
     "3.1"
    ],
-   "outage": null,
-   "stale": true
+   "outage": {
+    "type": "2",
+    "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
+    "start": "06:16 28.12.2026",
+    "end": "14:00 28.12.2026"
+   }
   },
   {
    "name": "Адреса 3",
@@ -112,7 +120,12 @@
    "groups": [
     "7.1"
    ],
-   "outage": null
+   "outage": {
+    "type": "2",
+    "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
+    "start": "08:31 28.12.2026",
+    "end": "17:00 28.12.2026"
+   }
   },
   {
    "name": "Адреса 4",
@@ -133,8 +146,7 @@
    "groups": [
     "35.1"
    ],
-   "outage": null,
-   "stale": true
+   "outage": null
   },
   {
    "name": "Адреса 6",
@@ -142,8 +154,7 @@
    "groups": [
     "4.1"
    ],
-   "outage": null,
-   "stale": true
+   "outage": null
   },
   {
    "name": "Адреса 7",
@@ -151,8 +162,7 @@
    "groups": [
     "37.1"
    ],
-   "outage": null,
-   "stale": true
+   "outage": null
   },
   {
    "name": "Адреса 8",
@@ -160,13 +170,7 @@
    "groups": [
     "9.1"
    ],
-   "outage": {
-    "type": "2",
-    "reason": "Стабілізаційне відключення (Згідно графіку погодинних відключень)",
-    "start": "00:05 28.12.2026",
-    "end": "08:30 28.12.2026"
-   },
-   "stale": true
+   "outage": null
   }
  ]
 }
