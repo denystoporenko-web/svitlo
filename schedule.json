@@ -1,16 +1,16 @@
 {
  "source": "dtek-kem",
- "scheduleUpdate": "28.12.2026 09:20",
- "notesUpdate": "23:35 28.12.2026",
+ "scheduleUpdate": "29.12.2026 00:10",
+ "notesUpdate": "00:19 29.12.2026",
  "fact": {
-  "1798408800": {
-   "13.1": "yyyyyynnnnnnfynnnnnnnfyy",
-   "3.1": "nnfysnnnnnnnnnysnnnnnnyy",
-   "35.1": "yyyysnnnfyyysnnnnnnfyyyy",
-   "37.1": "fysnnnnnnnnnfynnnnnnnfyy",
-   "4.1": "nnnyynnnnnnnnnfynnnnnnny",
-   "7.1": "nnnnnnfysnnnnnnnnysnnnnn",
-   "9.1": "nnnnnnnnfsnnnnnnnnfyysnn"
+  "1798495200": {
+   "13.1": "yynnnnnnnnysnnnnnnnnnnnn",
+   "3.1": "yysnnnnnnnnnnnysnnnnnnnn",
+   "35.1": "nnnnnyynnnnnnnnnnnnnnnnn",
+   "37.1": "yynnnnnnnnysnnnnnnnnnnnn",
+   "4.1": "yyynnnnnnnnnnnnnysnnnnnn",
+   "7.1": "nnnyynnnnnnnnnnnnnnnnnyy",
+   "9.1": "nnnnfynnnnnnnnnnnnnnnnfy"
   }
  },
  "week": {
@@ -136,8 +136,7 @@
    "groups": [
     "35.1"
    ],
-   "outage": null,
-   "stale": true
+   "outage": null
   },
   {
    "name": "Адреса 6",
@@ -145,8 +144,7 @@
    "groups": [
     "4.1"
    ],
-   "outage": null,
-   "stale": true
+   "outage": null
   },
   {
    "name": "Адреса 7",
