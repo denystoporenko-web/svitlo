@@ -1,7 +1,7 @@
 {
  "source": "dtek-kem",
  "scheduleUpdate": "29.12.2026 00:10",
- "notesUpdate": "01:18 29.12.2026",
+ "notesUpdate": "02:04 29.12.2026",
  "fact": {
   "1798495200": {
    "13.1": "yynnnnnnnnysnnnnnnnnnnnn",
@@ -110,7 +110,12 @@
    "groups": [
     "7.1"
    ],
-   "outage": null
+   "outage": {
+    "type": "2",
+    "reason": "Аварійні ремонтні роботи",
+    "start": "08:31 28.12.2026",
+    "end": "05:00 29.12.2026"
+   }
   },
   {
    "name": "Адреса 4",
